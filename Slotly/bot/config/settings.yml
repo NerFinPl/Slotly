@@ -1,0 +1,82 @@
+barbershop:
+  name: "Barbershop Fade"
+  timezone: "Europe/Moscow"
+  working_hours:
+    start: "09:00"
+    end: "21:00"
+  slot_duration_minutes: 30   # базовый шаг сетки времени для записи
+
+# Формат отображения цены в сообщениях. {price} заменяется на число.
+# Примеры: "{price} ₽", "{price} руб.", "${price}"
+price_format: "{price} ₽"
+
+services:
+  - id: 1
+    name: "Мужская стрижка"
+    price: 1500.00
+    duration_minutes: 30   # сколько реально займёт времени (может быть больше шага сетки)
+  - id: 2
+    name: "Стрижка бороды"
+    price: 1500.00
+    duration_minutes: 20
+  - id: 3
+    name: "Женская стрижка"
+    price: 1500.00
+    duration_minutes: 60
+  - id: 4
+    name: "Окрашивание"
+    price: 1500.00
+    duration_minutes: 90
+  - id: 5
+    name: "Детская стрижка"
+    price: 1500.00
+    duration_minutes: 30
+
+masters:
+  - id: 1
+    name: "Иван Петров"
+    specialization: "Мужские стрижки, бритьё опасной бритвой"
+    photo: null
+    services: [1, 2]          # ссылки на id из списка services
+  - id: 2
+    name: "Анна Смирнова"
+    specialization: "Женские стрижки, окрашивание"
+    photo: null
+    services: [3, 4]
+  - id: 3
+    name: "Марк Алиев"
+    specialization: "Детские и мужские стрижки"
+    photo: null
+    services: [1, 5]
+
+payment:
+  pay_now_label: "💳 Оплатить сейчас онлайн"
+  pay_on_arrival_label: "💵 Оплатить в салоне после визита"
+  # Единая валюта инсталляции. Для РБ-владельца — "BYN", для РФ-владельца — "RUB".
+  currency: "RUB"
+
+  providers:
+    bepaid:
+      enabled: false
+      display_name: "Банковская карта (BePaid)"
+    yookassa:
+      enabled: true
+      display_name: "Банковская карта (ЮKassa)"
+
+late_options:
+  - minutes: 5
+    label: "На 5 минут"
+  - minutes: 10
+    label: "На 10 минут"
+  - minutes: 15
+    label: "На 15 минут"
+  - minutes: 30
+    label: "На 30 минут"
+
+support:
+  manager_username: "@barbershop_manager"
+  manager_link: "https://t.me/barbershop_manager"
+
+booking:
+  days_ahead: 14
+  min_minutes_before_booking: 60
